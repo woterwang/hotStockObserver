@@ -4,258 +4,258 @@
     {
       "code": "881157",
       "name": "证券",
-      "changeRatio": 3.0584,
-      "hotRate": 174443.5,
+      "changeRatio": -3.8882,
+      "hotRate": 591286,
       "order": 1,
       "marketId": 48,
       "hotTag": "连续871天上榜",
-      "limitUpTag": "1家涨停",
+      "limitUpTag": null,
       "rankChange": 0,
       "etf": {
-        "productId": "159016",
+        "productId": "515850",
         "name": "证券ETF",
-        "changeRatio": 4.0541,
-        "marketId": 36
+        "changeRatio": -3.6415,
+        "marketId": 20
       }
     },
     {
       "code": "881121",
       "name": "半导体",
-      "changeRatio": 2.2072,
-      "hotRate": 121655.5,
+      "changeRatio": -0.8764,
+      "hotRate": 520532.5,
       "order": 2,
       "marketId": 48,
       "hotTag": "连续871天上榜",
-      "limitUpTag": "6家涨停",
+      "limitUpTag": "4家涨停",
       "rankChange": 0,
       "etf": {
-        "productId": "159801",
-        "name": "芯片ETF",
-        "changeRatio": 5.3655,
-        "marketId": 36
-      }
-    },
-    {
-      "code": "881270",
-      "name": "元件",
-      "changeRatio": 3.1393,
-      "hotRate": 79653.5,
-      "order": 3,
-      "marketId": 48,
-      "hotTag": "连续58天上榜",
-      "limitUpTag": "8家涨停",
-      "rankChange": 0,
-      "etf": {
-        "productId": "562950",
-        "name": "消费电子ETF",
-        "changeRatio": 4.9975,
+        "productId": "588750",
+        "name": "科创芯片ETF",
+        "changeRatio": -1.3839,
         "marketId": 20
       }
     },
     {
       "code": "881145",
       "name": "电力",
-      "changeRatio": -2.3251,
-      "hotRate": 59187.5,
-      "order": 4,
+      "changeRatio": -1.4541,
+      "hotRate": 313892.5,
+      "order": 3,
       "marketId": 48,
       "hotTag": "连续112天上榜",
-      "limitUpTag": null,
+      "limitUpTag": "3家涨停",
       "rankChange": 0,
       "etf": {
         "productId": "159611",
         "name": "电力ETF",
-        "changeRatio": -1.6981,
-        "marketId": 36
-      }
-    },
-    {
-      "code": "881273",
-      "name": "白酒",
-      "changeRatio": 1.6373,
-      "hotRate": 41897,
-      "order": 5,
-      "marketId": 48,
-      "hotTag": "连续482天上榜",
-      "limitUpTag": null,
-      "rankChange": 0,
-      "etf": {
-        "productId": "515170",
-        "name": "食品饮料ETF",
-        "changeRatio": 0.9174,
-        "marketId": 20
-      }
-    },
-    {
-      "code": "881151",
-      "name": "机场航运",
-      "changeRatio": 4.0527,
-      "hotRate": 29194,
-      "order": 6,
-      "marketId": 48,
-      "hotTag": null,
-      "limitUpTag": "1家涨停",
-      "rankChange": 0,
-      "etf": {
-        "productId": "159666",
-        "name": "交通运输ETF",
-        "changeRatio": -0.105,
-        "marketId": 36
-      }
-    },
-    {
-      "code": "881170",
-      "name": "小金属",
-      "changeRatio": -0.1597,
-      "hotRate": 25108.5,
-      "order": 7,
-      "marketId": 48,
-      "hotTag": "连续13天上榜",
-      "limitUpTag": "2家涨停",
-      "rankChange": 0,
-      "etf": {
-        "productId": "159029",
-        "name": "有色ETF",
-        "changeRatio": -3.0083,
-        "marketId": 36
-      }
-    },
-    {
-      "code": "881281",
-      "name": "电池",
-      "changeRatio": -1.836,
-      "hotRate": 22787.5,
-      "order": 8,
-      "marketId": 48,
-      "hotTag": "连续77天上榜",
-      "limitUpTag": "1家涨停",
-      "rankChange": 0,
-      "etf": {
-        "productId": "159175",
-        "name": "电池ETF",
-        "changeRatio": -0.7993,
+        "changeRatio": -0.9597,
         "marketId": 36
       }
     },
     {
       "code": "881122",
       "name": "光学光电子",
-      "changeRatio": -0.4976,
-      "hotRate": 20355,
-      "order": 9,
+      "changeRatio": 0.1051,
+      "hotRate": 254901,
+      "order": 4,
       "marketId": 48,
       "hotTag": "连续28天上榜",
-      "limitUpTag": "3家涨停",
+      "limitUpTag": "4家涨停",
       "rankChange": 0,
       "etf": null
     },
     {
-      "code": "881278",
-      "name": "电网设备",
-      "changeRatio": -2.1395,
-      "hotRate": 20299.5,
-      "order": 10,
-      "marketId": 48,
-      "hotTag": "连续112天上榜",
-      "limitUpTag": "1家涨停",
-      "rankChange": 1,
+      "code": "884091",
+      "name": "半导体材料",
+      "changeRatio": 4.5137,
+      "hotRate": 135071,
+      "order": 5,
+      "marketId": 49,
+      "hotTag": "10天9次上榜",
+      "limitUpTag": null,
+      "rankChange": 0,
       "etf": {
-        "productId": "159320",
-        "name": "电网设备ETF",
-        "changeRatio": 1.2992,
-        "marketId": 36
+        "productId": "560780",
+        "name": "半导体设备ETF",
+        "changeRatio": 3.8125,
+        "marketId": 20
       }
     },
     {
-      "code": "884282",
-      "name": "钨",
-      "changeRatio": 5.7553,
-      "hotRate": 19775.5,
-      "order": 11,
-      "marketId": 49,
-      "hotTag": "连续17天上榜",
+      "code": "881273",
+      "name": "白酒",
+      "changeRatio": -3.2986,
+      "hotRate": 129066,
+      "order": 6,
+      "marketId": 48,
+      "hotTag": "连续482天上榜",
       "limitUpTag": null,
-      "rankChange": -1,
+      "rankChange": 0,
       "etf": {
-        "productId": "159608",
-        "name": "稀有金属ETF",
-        "changeRatio": -0.9566,
+        "productId": "560680",
+        "name": "消费ETF",
+        "changeRatio": -1.1905,
+        "marketId": 20
+      }
+    },
+    {
+      "code": "881281",
+      "name": "电池",
+      "changeRatio": -5.2592,
+      "hotRate": 115851,
+      "order": 7,
+      "marketId": 48,
+      "hotTag": "连续77天上榜",
+      "limitUpTag": "1家涨停",
+      "rankChange": 0,
+      "etf": {
+        "productId": "561160",
+        "name": "电池ETF",
+        "changeRatio": -5.4024,
+        "marketId": 20
+      }
+    },
+    {
+      "code": "881172",
+      "name": "电子化学品",
+      "changeRatio": 0.2587,
+      "hotRate": 109598.5,
+      "order": 8,
+      "marketId": 48,
+      "hotTag": "连续16天上榜",
+      "limitUpTag": null,
+      "rankChange": 0,
+      "etf": {
+        "productId": "589180",
+        "name": "科创新材料ETF",
+        "changeRatio": -1.5451,
+        "marketId": 20
+      }
+    },
+    {
+      "code": "881270",
+      "name": "元件",
+      "changeRatio": -2.6493,
+      "hotRate": 108256.5,
+      "order": 9,
+      "marketId": 48,
+      "hotTag": "连续58天上榜",
+      "limitUpTag": "3家涨停",
+      "rankChange": 0,
+      "etf": {
+        "productId": "159178",
+        "name": "消费电子ETF",
+        "changeRatio": -2.6316,
         "marketId": 36
       }
     },
     {
       "code": "881129",
       "name": "通信设备",
-      "changeRatio": -0.4214,
-      "hotRate": 18888.5,
-      "order": 12,
+      "changeRatio": -5.0655,
+      "hotRate": 104982,
+      "order": 10,
       "marketId": 48,
       "hotTag": "连续95天上榜",
-      "limitUpTag": "1家涨停",
+      "limitUpTag": null,
       "rankChange": 0,
       "etf": {
         "productId": "159583",
         "name": "通信ETF",
-        "changeRatio": 2.3168,
+        "changeRatio": -5.8688,
         "marketId": 36
       }
     },
     {
-      "code": "881172",
-      "name": "电子化学品",
-      "changeRatio": 1.2661,
-      "hotRate": 18205.5,
-      "order": 13,
+      "code": "881279",
+      "name": "光伏设备",
+      "changeRatio": -0.863,
+      "hotRate": 103272.5,
+      "order": 11,
       "marketId": 48,
-      "hotTag": "连续16天上榜",
+      "hotTag": "10天9次上榜",
       "limitUpTag": "2家涨停",
-      "rankChange": 1,
+      "rankChange": 0,
       "etf": {
-        "productId": "589180",
-        "name": "科创新材料ETF",
-        "changeRatio": 2.193,
+        "productId": "515370",
+        "name": "光伏ETF",
+        "changeRatio": -0.5219,
         "marketId": 20
       }
     },
     {
       "code": "881155",
       "name": "银行",
-      "changeRatio": -0.6587,
-      "hotRate": 18177.5,
-      "order": 14,
+      "changeRatio": -1.1117,
+      "hotRate": 101001,
+      "order": 12,
       "marketId": 48,
       "hotTag": "连续871天上榜",
       "limitUpTag": null,
-      "rankChange": -1,
+      "rankChange": 0,
       "etf": {
         "productId": "512820",
         "name": "银行ETF",
-        "changeRatio": -0.9723,
+        "changeRatio": -1.2085,
         "marketId": 20
       }
     },
     {
-      "code": "881275",
-      "name": "游戏",
-      "changeRatio": 1.5148,
-      "hotRate": 15648.5,
-      "order": 15,
+      "code": "881170",
+      "name": "小金属",
+      "changeRatio": -2.5123,
+      "hotRate": 85496.5,
+      "order": 13,
       "marketId": 48,
-      "hotTag": "5天4次上榜",
-      "limitUpTag": "1家涨停",
+      "hotTag": "连续13天上榜",
+      "limitUpTag": null,
       "rankChange": 0,
       "etf": {
-        "productId": "159869",
-        "name": "游戏ETF",
-        "changeRatio": 3.3866,
+        "productId": "159029",
+        "name": "有色ETF",
+        "changeRatio": -4.1711,
         "marketId": 36
+      }
+    },
+    {
+      "code": "884282",
+      "name": "钨",
+      "changeRatio": -2.9174,
+      "hotRate": 72351,
+      "order": 14,
+      "marketId": 49,
+      "hotTag": "连续17天上榜",
+      "limitUpTag": null,
+      "rankChange": 0,
+      "etf": {
+        "productId": "159608",
+        "name": "稀有金属ETF",
+        "changeRatio": -4.9777,
+        "marketId": 36
+      }
+    },
+    {
+      "code": "881166",
+      "name": "军工装备",
+      "changeRatio": -1.0111,
+      "hotRate": 67869.5,
+      "order": 15,
+      "marketId": 48,
+      "hotTag": "首次上榜",
+      "limitUpTag": "2家涨停",
+      "rankChange": 0,
+      "etf": {
+        "productId": "512710",
+        "name": "军工龙头ETF",
+        "changeRatio": -0.4532,
+        "marketId": 20
       }
     },
     {
       "code": "881156",
       "name": "保险",
-      "changeRatio": 2.1924,
-      "hotRate": 14597,
+      "changeRatio": -5.0217,
+      "hotRate": 64241.5,
       "order": 16,
       "marketId": 48,
       "hotTag": "10天9次上榜",
@@ -264,79 +264,74 @@
       "etf": {
         "productId": "515630",
         "name": "证券保险ETF",
-        "changeRatio": 2.6856,
-        "marketId": 20
-      }
-    },
-    {
-      "code": "881124",
-      "name": "消费电子",
-      "changeRatio": -0.4737,
-      "hotRate": 12339.5,
-      "order": 17,
-      "marketId": 48,
-      "hotTag": "10天8次上榜",
-      "limitUpTag": "1家涨停",
-      "rankChange": 0,
-      "etf": {
-        "productId": "159779",
-        "name": "消费电子ETF",
-        "changeRatio": 5.0375,
-        "marketId": 36
-      }
-    },
-    {
-      "code": "881140",
-      "name": "化学制药",
-      "changeRatio": -1.3527,
-      "hotRate": 11216.5,
-      "order": 18,
-      "marketId": 48,
-      "hotTag": "5天4次上榜",
-      "limitUpTag": "1家涨停",
-      "rankChange": 2,
-      "etf": {
-        "productId": "516080",
-        "name": "创新药ETF",
-        "changeRatio": 0.6504,
+        "changeRatio": -3.6923,
         "marketId": 20
       }
     },
     {
       "code": "884229",
       "name": "半导体设备",
-      "changeRatio": 1.2683,
-      "hotRate": 11205,
-      "order": 19,
+      "changeRatio": 2.4496,
+      "hotRate": 63335,
+      "order": 17,
       "marketId": 49,
       "hotTag": "10天8次上榜",
       "limitUpTag": null,
-      "rankChange": 2,
+      "rankChange": 1,
       "etf": {
-        "productId": "560780",
+        "productId": "159558",
         "name": "半导体设备ETF",
-        "changeRatio": 3.2249,
-        "marketId": 20
+        "changeRatio": 3.4681,
+        "marketId": 36
       }
     },
     {
-      "code": "881168",
-      "name": "工业金属",
-      "changeRatio": -2.1082,
-      "hotRate": 10996,
-      "order": 20,
+      "code": "881178",
+      "name": "教育",
+      "changeRatio": 0.8092,
+      "hotRate": 61436.5,
+      "order": 18,
       "marketId": 48,
-      "hotTag": "10天10次上榜",
+      "hotTag": "首次上榜",
       "limitUpTag": "2家涨停",
       "rankChange": -1,
+      "etf": null
+    },
+    {
+      "code": "881278",
+      "name": "电网设备",
+      "changeRatio": -3.4307,
+      "hotRate": 54905,
+      "order": 19,
+      "marketId": 48,
+      "hotTag": "连续112天上榜",
+      "limitUpTag": "1家涨停",
+      "rankChange": 0,
       "etf": {
-        "productId": "159029",
-        "name": "有色ETF",
-        "changeRatio": -3.0083,
+        "productId": "159320",
+        "name": "电网设备ETF",
+        "changeRatio": -5.6682,
+        "marketId": 36
+      }
+    },
+    {
+      "code": "884286",
+      "name": "锂",
+      "changeRatio": -8.0885,
+      "hotRate": 52238.5,
+      "order": 20,
+      "marketId": 49,
+      "hotTag": "连续13天上榜",
+      "limitUpTag": null,
+      "rankChange": 0,
+      "etf": {
+        "productId": "159755",
+        "name": "电池ETF",
+        "changeRatio": -5.6788,
         "marketId": 36
       }
     }
   ],
   "source": "ths",
-  "queryTime": "2026-06-25T17:00:00.393Z"
+  "queryTime": "2026-06-26T10:30:00.468Z"
 }
