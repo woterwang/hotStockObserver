@@ -1,0 +1,32 @@
+# 本地运行配置。真实密钥仅保存在这里，不要提交到 Git。
+# --- 服务与数据库 ---
+# HTTP 监听端口；PM2 传入 PORT 时以其为准。
+PORT=3000
+# MongoDB 连接地址及数据库名；如含账号密码，请勿外传。
+MONGODB_URI=mongodb://localhost:27017/hot-stock-observer
+# 运行模式；production 模式托管构建后的前端，PM2 传入时以其为准。
+NODE_ENV=development
+# --- 企业微信通知 ---
+# 竞价选股通知的企业微信机器人 Webhook；完整地址含密钥。
+WECHAT_WORK_BOT_WEBHOOK=https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=2d46af87-99cb-49cb-9e66-64c51e743c66
+# 企业微信机器人请求超时（毫秒）。
+WECHAT_NOTIFY_TIMEOUT=10000
+# --- 同花顺 Ticket 到期提醒 ---
+# 距到期多少天开始每天发送提醒。
+THS_TICKET_REMINDER_DAYS=5
+# 检查提醒的 Cron 表达式（北京时间）；默认每天 09:00。
+THS_TICKET_REMINDER_CRON=0 9 * * *
+# Ticket 到期提醒专用机器人 Webhook；与选股通知分开。
+WECHAT_TICKET_BOT_WEBHOOK=https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=390b5241-7baa-4bba-94f9-167646b4c2b2
+# --- 管理接口 ---
+# 设置页验证管理员身份的密钥；只在服务端配置和设置页输入。
+ADMIN_API_KEY=hIDA6vYh6ZWHktOlfz76H2jQzVRbSt7IcvafUN71LEA
+# --- 同花顺自选分组凭据（以下四项由设置页验证通过后自动保存） ---
+# THS_TICKET：同花顺 Cookie 中 ticket= 后的值。
+# THS_USER：同花顺 Cookie 中 user= 后的原始值；设置页留空则沿用旧值。
+# THS_TICKET_UPDATED_AT：最近一次保存凭据的日期（YYYY-MM-DD）。
+# THS_TICKET_EXPIRES_AT：用于提醒的到期日期（YYYY-MM-DD），设置页按更新日加 90 天估算。
+THS_TICKET="2ef080ea2163d8204a3b2129ae3d8637"
+THS_USER="MDp3b3Rlcl93YW5nOjpOb25lOjUwMDoyNzMwNTU3MzU6NywxMTExMTExMTExMSw0MDs0NCwxMSw0MDs2LDEsNDA7NSwxLDQwOzEsMTAxLDQwOzIsMSw0MDszLDEsNDA7NSwxLDQwOzgsMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDEsNDA7MTAyLDEsNDA6MjQ6OjoyNjMwNTU3MzU6MTc5NTc3MjMzMjo6OjE0MzM1NzU4MDA6Nzc3NjAwMDowOjExMjBjMzkxMTUzMWEyYjVmZmU2MDcwMzExZTAzY2VhZDpkZWZhdWx0XzU6MA%3D%3D"
+THS_TICKET_UPDATED_AT="2026-11-27"
+THS_TICKET_EXPIRES_AT="2027-02-25"
