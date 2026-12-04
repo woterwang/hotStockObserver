@@ -1,0 +1,347 @@
+{
+  "type": "concept",
+  "items": [
+    {
+      "code": "886058",
+      "name": "华为昇腾",
+      "changeRatio": 12.6634,
+      "hotRate": 68045,
+      "order": 1,
+      "marketId": 48,
+      "hotTag": "5天3次上榜",
+      "limitUpTag": "34家涨停",
+      "rankChange": 0,
+      "etf": {
+        "productId": "159590",
+        "name": "软件ETF",
+        "changeRatio": 9.944,
+        "marketId": 36
+      }
+    },
+    {
+      "code": "886050",
+      "name": "算力租赁",
+      "changeRatio": 10.4776,
+      "hotRate": 41992,
+      "order": 2,
+      "marketId": 48,
+      "hotTag": "连续17天上榜",
+      "limitUpTag": "45家涨停",
+      "rankChange": 0,
+      "etf": {
+        "productId": "158056",
+        "name": "创业板算力ETF",
+        "changeRatio": 16.8403,
+        "marketId": 36
+      }
+    },
+    {
+      "code": "885806",
+      "name": "华为概念",
+      "changeRatio": 9.5119,
+      "hotRate": 30403.5,
+      "order": 3,
+      "marketId": 48,
+      "hotTag": "5天3次上榜",
+      "limitUpTag": "158家涨停",
+      "rankChange": 0,
+      "etf": {
+        "productId": "159507",
+        "name": "通信ETF",
+        "changeRatio": 9.9822,
+        "marketId": 36
+      }
+    },
+    {
+      "code": "886069",
+      "name": "人形机器人",
+      "changeRatio": 9.9277,
+      "hotRate": 21842.5,
+      "order": 4,
+      "marketId": 48,
+      "hotTag": "连续31天上榜",
+      "limitUpTag": "65家涨停",
+      "rankChange": 0,
+      "etf": {
+        "productId": "159050",
+        "name": "机器人ETF",
+        "changeRatio": 10,
+        "marketId": 36
+      }
+    },
+    {
+      "code": "885893",
+      "name": "国家大基金持股",
+      "changeRatio": 15.0453,
+      "hotRate": 20722,
+      "order": 5,
+      "marketId": 48,
+      "hotTag": "10天9次上榜",
+      "limitUpTag": "22家涨停",
+      "rankChange": 0,
+      "etf": {
+        "productId": "159801",
+        "name": "芯片ETF",
+        "changeRatio": 10.0662,
+        "marketId": 36
+      }
+    },
+    {
+      "code": "885957",
+      "name": "东数西算(算力)",
+      "changeRatio": 10.3432,
+      "hotRate": 16208.5,
+      "order": 6,
+      "marketId": 48,
+      "hotTag": "10天9次上榜",
+      "limitUpTag": "96家涨停",
+      "rankChange": 0,
+      "etf": {
+        "productId": "158053",
+        "name": "创业板算力ETF",
+        "changeRatio": 17.851,
+        "marketId": 36
+      }
+    },
+    {
+      "code": "886078",
+      "name": "商业航天",
+      "changeRatio": 9.1564,
+      "hotRate": 15641,
+      "order": 7,
+      "marketId": 48,
+      "hotTag": "连续268天上榜",
+      "limitUpTag": "59家涨停",
+      "rankChange": 0,
+      "etf": {
+        "productId": "563230",
+        "name": "卫星ETF",
+        "changeRatio": 9.5663,
+        "marketId": 20
+      }
+    },
+    {
+      "code": "886033",
+      "name": "共封装光学(CPO)",
+      "changeRatio": 12.4292,
+      "hotRate": 13073,
+      "order": 8,
+      "marketId": 48,
+      "hotTag": "连续339天上榜",
+      "limitUpTag": "65家涨停",
+      "rankChange": 0,
+      "etf": {
+        "productId": "159382",
+        "name": "创业板人工智能ETF",
+        "changeRatio": 17.0504,
+        "marketId": 36
+      }
+    },
+    {
+      "code": "885959",
+      "name": "PCB概念",
+      "changeRatio": 11.1544,
+      "hotRate": 12492,
+      "order": 9,
+      "marketId": 48,
+      "hotTag": "连续162天上榜",
+      "limitUpTag": "42家涨停",
+      "rankChange": 0,
+      "etf": {
+        "productId": "159178",
+        "name": "消费电子ETF",
+        "changeRatio": 9.9424,
+        "marketId": 36
+      }
+    },
+    {
+      "code": "885756",
+      "name": "芯片概念",
+      "changeRatio": 11.2534,
+      "hotRate": 12067.5,
+      "order": 10,
+      "marketId": 48,
+      "hotTag": "连续49天上榜",
+      "limitUpTag": "204家涨停",
+      "rankChange": 0,
+      "etf": {
+        "productId": "516350",
+        "name": "芯片ETF",
+        "changeRatio": 10.0448,
+        "marketId": 20
+      }
+    },
+    {
+      "code": "885517",
+      "name": "机器人概念",
+      "changeRatio": 8.8247,
+      "hotRate": 11691,
+      "order": 11,
+      "marketId": 48,
+      "hotTag": "连续30天上榜",
+      "limitUpTag": "131家涨停",
+      "rankChange": 0,
+      "etf": {
+        "productId": "159050",
+        "name": "机器人ETF",
+        "changeRatio": 10,
+        "marketId": 36
+      }
+    },
+    {
+      "code": "886042",
+      "name": "存储芯片",
+      "changeRatio": 13.6594,
+      "hotRate": 8125.5,
+      "order": 12,
+      "marketId": 48,
+      "hotTag": "连续292天上榜",
+      "limitUpTag": "72家涨停",
+      "rankChange": 0,
+      "etf": {
+        "productId": "516350",
+        "name": "芯片ETF",
+        "changeRatio": 10.0448,
+        "marketId": 20
+      }
+    },
+    {
+      "code": "886108",
+      "name": "AI应用",
+      "changeRatio": 8.8649,
+      "hotRate": 7547.5,
+      "order": 13,
+      "marketId": 48,
+      "hotTag": "连续97天上榜",
+      "limitUpTag": "65家涨停",
+      "rankChange": 0,
+      "etf": {
+        "productId": "159852",
+        "name": "软件ETF",
+        "changeRatio": 10.0548,
+        "marketId": 36
+      }
+    },
+    {
+      "code": "886054",
+      "name": "光刻机",
+      "changeRatio": 14.2929,
+      "hotRate": 7400.5,
+      "order": 14,
+      "marketId": 48,
+      "hotTag": "10天9次上榜",
+      "limitUpTag": "24家涨停",
+      "rankChange": 0,
+      "etf": {
+        "productId": "560780",
+        "name": "半导体设备ETF",
+        "changeRatio": 9.9407,
+        "marketId": 20
+      }
+    },
+    {
+      "code": "885728",
+      "name": "人工智能",
+      "changeRatio": 8.6883,
+      "hotRate": 6345,
+      "order": 15,
+      "marketId": 48,
+      "hotTag": "连续46天上榜",
+      "limitUpTag": "110家涨停",
+      "rankChange": 0,
+      "etf": {
+        "productId": "159142",
+        "name": "科创创业人工智能ETF",
+        "changeRatio": 16.7488,
+        "marketId": 36
+      }
+    },
+    {
+      "code": "886015",
+      "name": "创新药",
+      "changeRatio": 5.9259,
+      "hotRate": 5271.5,
+      "order": 16,
+      "marketId": 48,
+      "hotTag": "连续169天上榜",
+      "limitUpTag": "3家涨停",
+      "rankChange": 0,
+      "etf": {
+        "productId": "589120",
+        "name": "科创创新药ETF",
+        "changeRatio": 7.7901,
+        "marketId": 20
+      }
+    },
+    {
+      "code": "886044",
+      "name": "液冷服务器",
+      "changeRatio": 10.3637,
+      "hotRate": 4798.5,
+      "order": 17,
+      "marketId": 48,
+      "hotTag": null,
+      "limitUpTag": "51家涨停",
+      "rankChange": 0,
+      "etf": {
+        "productId": "159273",
+        "name": "云计算ETF",
+        "changeRatio": 10,
+        "marketId": 36
+      }
+    },
+    {
+      "code": "885456",
+      "name": "互联网金融",
+      "changeRatio": 8.9158,
+      "hotRate": 4608,
+      "order": 18,
+      "marketId": 48,
+      "hotTag": "5天3次上榜",
+      "limitUpTag": "39家涨停",
+      "rankChange": 0,
+      "etf": {
+        "productId": "159299",
+        "name": "金融科技ETF",
+        "changeRatio": 9.9458,
+        "marketId": 36
+      }
+    },
+    {
+      "code": "886009",
+      "name": "先进封装",
+      "changeRatio": 12.9857,
+      "hotRate": 4456.5,
+      "order": 19,
+      "marketId": 48,
+      "hotTag": "5天3次上榜",
+      "limitUpTag": "62家涨停",
+      "rankChange": 0,
+      "etf": {
+        "productId": "159801",
+        "name": "芯片ETF",
+        "changeRatio": 10.0662,
+        "marketId": 36
+      }
+    },
+    {
+      "code": "885864",
+      "name": "光刻胶",
+      "changeRatio": 11.8218,
+      "hotRate": 3976,
+      "order": 20,
+      "marketId": 48,
+      "hotTag": "10天10次上榜",
+      "limitUpTag": "16家涨停",
+      "rankChange": 0,
+      "etf": {
+        "productId": "159558",
+        "name": "半导体设备ETF",
+        "changeRatio": 10,
+        "marketId": 36
+      }
+    }
+  ],
+  "source": "ths",
+  "queryTime": "2026-11-29T15:58:01.103Z"
+}
