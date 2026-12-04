@@ -413,6 +413,13 @@ class KlineCacheService {
     // 检查缓存中是否有数据
     if (!klineDates || klineDates.length === 0) {
       logger.warn(`[K线缓存] fetchKlineFromTHS ${stockCode} 获取失败`);
+      logger.info(`[K线缓存] ${stockCode} 缓存中不存在 ${targetDate}，从远端拉取`);
+      localKline = await this.fetchKlineFromTHS(stockCode, 1800); // 拉取较多数据以覆盖缺口
+      klineDates = localKline.size > 0 ? Array.from(localKline.values()) : null;
+      this.persistCache(stockCode, localKline, Date.now()); // 更新缓存
+    }
+    if (!klineDates || klineDates.length === 0) {
+      logger.warn(`[K线缓存] ${stockCode} 获取失败`);
       return null;
     }
     // 如果目标日期不在缓存中，尝试补齐
@@ -434,6 +441,7 @@ class KlineCacheService {
       // 缓存中没有目标日期的K线数据，从远端拉取
       logger.info(`[K线缓存] ${stockCode} 缓存中不存在 ${targetDate}，从远端拉取`);
       localKline = await this.fetchKlineFromTHS(stockCode, 1800); // 拉取较多数据以覆盖缺口
+      klineDates = localKline.size > 0 ? Array.from(localKline.values()) : null;
       this.persistCache(stockCode, localKline, Date.now()); // 更新缓存
     }
     // 查找目标日期的K线数据
@@ -456,6 +464,59 @@ class KlineCacheService {
     }
     return result;
   }
+  // 参数：stockCode: 股票代码；targetDate: 结束日期（默认今天）；klineDays: 需要的交易日数量（默认60天）；includeTargetDate: 是否包含targetDate当天（默认包含）
+  async loadCacheForHistory (
+    stockCode: string,
+    targetDate: string = toDateStr(getToday()),
+    klineDays: number = 60,
+    includeTargetDate: boolean = true,
+  ): Promise<CachedKline[]> {
+    const normalizedTargetDate = toDateStr(targetDate);
+    const { map } = this.loadCache(stockCode);
+    let cachedKline: CachedKline[] = Array.from(map.values());
+    // 如果缓存中没有数据，则深度从远端拉取1800天数据
+    if (cachedKline.length < 1) {
+      logger.info(`[K线缓存] ${stockCode} 本地缓存为空，从远端拉取`);
+      const allCachedKlines = await this.fetchKlineFromTHS(stockCode, 1800);
+      this.persistCache(stockCode, allCachedKlines, Date.now()); // 更新缓存
+      cachedKline = Array.from(allCachedKlines.values());
+    }
+
+    // 修复问题2：确保按日期升序排序，Map 插入顺序不保证有序
+    cachedKline.sort((a, b) => a.date.localeCompare(b.date));
+
+    // 找到边界索引：可选包含 targetDate 当天，或仅取 targetDate 之前的最后一个交易日
+    let startDateIndex = cachedKline.findIndex(kline => kline.date == normalizedTargetDate);
+
+    // 修复问题1：startDateIndex === -1 表示缓存中所有日期都晚于 targetDate，避免崩溃
+    if (startDateIndex < 0) {
+      const rangeText = includeTargetDate
+        ? `${normalizedTargetDate} 及之前`
+        : `${normalizedTargetDate} 之前`;
+      logger.warn(`[K线缓存] ${stockCode} 缓存中无 ${rangeText} 的数据，返回空数组,尝试远程拉取一次`);
+      const allCachedKlines = await this.fetchKlineFromTHS(stockCode, 1800);
+      this.persistCache(stockCode, allCachedKlines, Date.now()); // 更新缓存
+      cachedKline = Array.from(allCachedKlines.values());
+      startDateIndex = cachedKline.findIndex(kline => kline.date == normalizedTargetDate);
+      
+      // 如果仍然找不到，说明目标日期不在缓存范围内，返回空数组
+      if (startDateIndex < 0) {
+        logger.warn(`[K线缓存] ${stockCode} 缓存中无 ${rangeText} 的数据，返回空数组`);
+        return [];
+      }
+    }
+    
+    // 第二步： 找到结束日期所在K线的索引位置（结束日期 = 开始日期 - klineDays）
+    let endDateIndex = startDateIndex - klineDays;
+    if (endDateIndex < 0) {
+      endDateIndex = 0; // 
+    }
+
+    logger.info(`[K线缓存] ${stockCode} 从缓存中获取历史K线数据，开始日期: ${cachedKline[startDateIndex].date}，结束日期: ${cachedKline[endDateIndex].date}`);
+    const filteredKline = cachedKline.slice(endDateIndex, startDateIndex + 1);
+    logger.info(`[K线缓存] ${stockCode} 从缓存中获取历史K线数据，目标日期: ${normalizedTargetDate}，需要天数: ${klineDays}，是否包含目标日: ${includeTargetDate}，实际返回: ${filteredKline.length} 条`);
+    return filteredKline;
+  }
 }
 
 export const klineCacheService = new KlineCacheService();
@@ -463,7 +524,7 @@ export const klineCacheService = new KlineCacheService();
 /**
  * 批量从腾讯接口获取实时行情数据
  * @param codes 股票代码数组（6位数字，如 ['000001', '600693']）
- * @returns Promise<Map<string, TencentRealtimeQuote>> 股票代码 -> 实时行情
+ * @returns Promise<Map<string, OpenData>> 股票代码 -> 开盘相关数据
  */
 export async function fetchTencentRealTimeQuotes (codes: string[]): Promise<Map<string, OpenData>> {
   const result = new Map<string, OpenData>();
@@ -471,7 +532,6 @@ export async function fetchTencentRealTimeQuotes (codes: string[]): Promise<Map<
   if (!codes || codes.length === 0) {
     return result;
   }
-  let dataTime = ''
 
   try {
     // 将股票代码转换为腾讯格式并拼接
@@ -508,7 +568,6 @@ export async function fetchTencentRealTimeQuotes (codes: string[]): Promise<Map<
     let match;
 
     while ((match = regex.exec(dataStr)) !== null) {
-      const qqCode = match[1]; // sh600693 或 sz000001
       const dataContent = match[2];
 
       if (!dataContent) {
@@ -525,17 +584,18 @@ export async function fetchTencentRealTimeQuotes (codes: string[]): Promise<Map<
       // 33:最高 34:最低 37:成交额(万)
       // 35:6.81/929492/625533800 split by '/' 0:收盘价 1:总手-成交量 2:总额-成交额
       // 30:时间戳(YYYYMMDDHHMMSS) 31:涨跌额 32:涨跌幅
-      const volumeAndTurnover = parts[35].split('/');
       const stockCode = parts[2];
-      const stockName = parts[1];
-      const current = parseFloat(parts[3]) || 0;
       const preClose = parseFloat(parts[4]) || 0;
       const open = parseFloat(parts[5]) || 0;
-      const high = parseFloat(parts[33]) || 0;
-      const low = parseFloat(parts[34]) || 0;
-      const volume = parseFloat(volumeAndTurnover[1]) || 0; // 手
-      const turnover = parseFloat(volumeAndTurnover[2]) || 0; // 万
-      const changeAmount = parseFloat(parts[31]) || 0;
+      const totalVolumeHands = parseFloat(parts[6]) || 0;
+      const volumeAndTurnover = (parts[35] || '').split('/');
+      const totalVolumeHandsFromPair = parseFloat(volumeAndTurnover[1]) || totalVolumeHands;
+      const totalTurnoverYuanFromPair = parseFloat(volumeAndTurnover[2]) || 0;
+      const totalTurnoverWan = parseFloat(parts[37]) || 0;
+      const totalTurnoverYuan = totalTurnoverYuanFromPair > 0
+        ? totalTurnoverYuanFromPair
+        : totalTurnoverWan * 10000;
+      const openVolumeRatio = parseFloat(parts[46]) || 0;
       const changePercent = parseFloat(parts[32]) || 0;
 
       // 解析日期时间 (格式: 20251215161428)
@@ -546,17 +606,22 @@ export async function fetchTencentRealTimeQuotes (codes: string[]): Promise<Map<
       const time = timeStr.length >= 14
         ? `${timeStr.substring(8, 10)}:${timeStr.substring(10, 12)}:${timeStr.substring(12, 14)}`
         : '';
-      dataTime = timeStr;
       logger.info(`[K线缓存] 腾讯接口时间: ${date} ${time}`);
+
+      const openVolume = totalVolumeHandsFromPair * 100; // 手 -> 股
+      const baseAmount = preClose > 0 && totalVolumeHandsFromPair > 0
+        ? preClose * totalVolumeHandsFromPair * 100
+        : 0;
 
       // 开盘价为0表示数据可能无效，但仍放入结果中，由调用方判断
       result.set(stockCode, {
         openTimes: timeStr,
         openPrice: open,
-        openChangePercent: preClose > 0 ? ((open - preClose) / preClose) * 100 : 0,
-        openVolumeRatio: volume, // 成交量（手）
-        auctionAmount: turnover, // 成交额（元）
-        auctionAmountRatio: turnover > 0 ? ((turnover - preClose * volume * 100) / (preClose * volume * 100)) * 100 : 0,
+        openChangePercent: changePercent,
+        openVolume,
+        openVolumeRatio,
+        auctionAmount: totalTurnoverYuan,
+        auctionAmountRatio: baseAmount > 0 ? ((totalTurnoverYuan - baseAmount) / baseAmount) * 100 : 0,
         isLimitUp: changePercent >= 9.9, // 简单判断涨停（A股）
       });
     }

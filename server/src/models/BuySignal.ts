@@ -13,7 +13,7 @@ export interface IBuySignal {
   // ========================================
   // 📋 关联的选股数据
   // ========================================
-  strategyType: 'volume_surge' | 'breakthrough' | 'limit_up' | 'ma_crossover' | 'concept_resonance';  // 策略类型
+  strategyType: 'volume_surge' | 'breakthrough' | 'limit_up' | 'ma_crossover' | 'concept_resonance' | 'hundred_day_high';  // 策略类型
   strategyName: string;           // 策略名称
   sourceId?: string;              // 关联的源记录ID（VolumeSurge/Breakthrough等）
   selectionDate: string;          // 选股日期（T日）YYYYMMDD 格式
@@ -27,6 +27,7 @@ export interface IBuySignal {
   openVolumeRatio: number;        // 开盘量比（9:30前5分钟成交量/昨日同期）
   auctionAmount: number;          // 集合竞价成交金额（万）
   auctionAmountRatio: number;     // 竞价金额/昨日成交额 %
+  volumeRatio: number;            // 成交量比
   
   // ========================================
   // 📊 早盘确认指标（9:30-9:45）
@@ -77,6 +78,7 @@ export interface IBuySignal {
   sectorLinkScore: number;        // 板块联动分 (0-10)
   sealStrengthScore: number;      // 承接力度分 (0-10)
   technicalScore: number;         // 技术位置分 (0-10)
+  trendScore: number;             // 趋势评分 (0-10)
   
   totalBuyScore: number;          // 买入信号总分 (0-100)
   
@@ -125,7 +127,7 @@ const BuySignalSchema = new Schema<BuySignalDocument>(
     // 关联数据 - 支持多策略
     strategyType: { 
       type: String, 
-      enum: ['volume_surge', 'breakthrough', 'limit_up', 'ma_crossover'],
+      enum: ['volume_surge', 'breakthrough', 'limit_up', 'ma_crossover', 'concept_resonance', 'hundred_day_high'],
       required: true,
       index: true
     },
@@ -140,6 +142,7 @@ const BuySignalSchema = new Schema<BuySignalDocument>(
     openVolumeRatio: { type: Number, default: 0 },
     auctionAmount: { type: Number, default: 0 },
     auctionAmountRatio: { type: Number, default: 0 },
+    volumeRatio: { type: Number, default: 0 },
     
     // 早盘确认指标
     firstBarChange: { type: Number },
@@ -178,6 +181,7 @@ const BuySignalSchema = new Schema<BuySignalDocument>(
     sectorLinkScore: { type: Number, default: 0 },
     sealStrengthScore: { type: Number, default: 0 },
     technicalScore: { type: Number, default: 0 },
+    trendScore: { type: Number, default: 0 },
     totalBuyScore: { type: Number, default: 0 },
     
     // 买入决策
@@ -218,4 +222,6 @@ BuySignalSchema.index({ date: 1, stockCode: 1 }, { unique: true });
 BuySignalSchema.index({ buySignal: 1, date: -1 });
 BuySignalSchema.index({ resultStatus: 1 });
 
-export const BuySignal = mongoose.model<BuySignalDocument>('BuySignal', BuySignalSchema);
+export const BuySignal =
+  (mongoose.models.BuySignal as mongoose.Model<BuySignalDocument>) ||
+  mongoose.model<BuySignalDocument>('BuySignal', BuySignalSchema);

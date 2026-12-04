@@ -58,6 +58,8 @@ interface BuySignalTradeRecord {
   profitAmount: number;
   exitReason: 'stop_loss' | 'take_profit' | 'max_days' | 'market_panic' | 'data_end';
   buySignalScore: number;
+  selectionScore: number;
+  volumeRatio: number;
   marketMood: number;
 }
 
@@ -145,7 +147,7 @@ const BacktestPage: React.FC = () => {
   
   // 突破三天策略配置
   const [config, setConfig] = useState<BacktestConfig>({
-    stopLossPercent: -5,
+    stopLossPercent: 5,
     takeProfitPercent: 10,
     maxHoldDays: 3,
     useDay2LowAsStopLoss: true,
@@ -158,11 +160,11 @@ const BacktestPage: React.FC = () => {
     minSignalScore: 70,
     basePosition: 50000,
     lowMoodPositionRatio: 0.5,
-    marketMoodThreshold: 50,
+    marketMoodThreshold: 0,
     stopLossPercent: 0.05,
     takeProfitPercent: 0.20,
-    maxHoldDays: 3,
-    marketPanicThreshold: 40,
+    maxHoldDays: 4,
+    marketPanicThreshold: 0,
     maxBuyCount:3,
   });
 
@@ -178,7 +180,7 @@ const BacktestPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
 
   // 显示交易明细
-  const [showTrades, setShowTrades] = useState(false);
+  const [showTrades, setShowTrades] = useState(true);
 
   // 缓存状态
   const [cacheStats, setCacheStats] = useState<CacheStats | null>(null);
@@ -239,7 +241,10 @@ const BacktestPage: React.FC = () => {
           body: JSON.stringify({ 
             startDate: formatDateForApi(startDate), 
             endDate: formatDateForApi(endDate), 
-            config 
+            config:{
+              ...config,
+              stopLossPercent: -config.stopLossPercent,
+            }
           }),
         });
 
@@ -648,7 +653,7 @@ const BacktestPage: React.FC = () => {
                     <tbody className="bg-white divide-y divide-gray-200">
                       {result.trades.map((trade, index) => (
                         <tr key={index} className="hover:bg-gray-50">
-                          <td className="px-4 py-3 text-sm font-medium text-blue-600">{trade.stockCode}</td>
+                          <td className="px-4 py-3 text-sm font-medium text-blue-600"><a target='_blank' href={`https://www.iwencai.com/screener/result?w=${trade.stockCode}&querytype=stock`}>{trade.stockCode}</a></td>
                           <td className="px-4 py-3 text-sm text-gray-900">{trade.stockName}</td>
                           <td className="px-4 py-3 text-sm text-center text-gray-600">{trade.entryDate}</td>
                           <td className="px-4 py-3 text-sm text-right text-gray-900">{trade.entryPrice.toFixed(2)}</td>
@@ -786,6 +791,8 @@ const BacktestPage: React.FC = () => {
                         <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">名称</th>
                         <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase">市场</th>
                         <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase">评分</th>
+                        <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase">原始分</th>
+                        <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase">量比</th>
                         <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase">买入日</th>
                         <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase">买入价</th>
                         <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase">卖出日</th>
@@ -799,7 +806,7 @@ const BacktestPage: React.FC = () => {
                     <tbody className="bg-white divide-y divide-gray-200">
                       {buySignalResult.trades.map((trade, index) => (
                         <tr key={index} className="hover:bg-gray-50">
-                          <td className="px-4 py-3 text-sm font-medium text-blue-600">{trade.stockCode}</td>
+                          <td className="px-4 py-3 text-sm font-medium text-blue-600"><a target='_blank' href={`https://www.iwencai.com/screener/result?w=${trade.stockCode}&querytype=stock`}>{trade.stockCode}</a></td>
                           <td className="px-4 py-3 text-sm text-gray-900">{trade.stockName}</td>
                           <td className="px-4 py-3 text-sm text-center">
                             <span className="px-2 py-1 bg-blue-100 text-blue-800 rounded text-xs">
@@ -814,6 +821,12 @@ const BacktestPage: React.FC = () => {
                             }`}>
                               {trade.buySignalScore}
                             </span>
+                          </td>
+                          <td className="px-4 py-3 text-sm text-center">
+                              {trade.selectionScore}
+                          </td>
+                          <td className="px-4 py-3 text-sm text-center">
+                              {trade.volumeRatio}
                           </td>
                           <td className="px-4 py-3 text-sm text-center text-gray-600">{trade.buyDate}</td>
                           <td className="px-4 py-3 text-sm text-right text-gray-900">{trade.buyPrice.toFixed(2)}</td>

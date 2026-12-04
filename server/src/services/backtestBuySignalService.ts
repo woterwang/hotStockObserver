@@ -56,6 +56,8 @@ export interface BuySignalTradeRecord {
   profitAmount: number;     // 收益金额（元）
   exitReason: 'stop_loss' | 'take_profit' | 'max_days' | 'market_panic' | 'data_end';
   buySignalScore: number;   // 买入信号评分
+  selectionScore: number;   // 买入信号选股评分
+  volumeRatio: number;      // 成交量比例
   marketMood: number;       // 买入时市场情绪
 }
 
@@ -238,6 +240,8 @@ class BuySignalBacktestService {
         logger.info(`[回测] ${stockCode} 信号日期=${signalDateStr} 不是交易日，跳过`);
         return null;
       }
+      const prevDateStr = tradingCalendarService.getPrevTradingDay(signalDateStr);
+      // logger.info(`[回测] ${stockCode} 信号日期=${signalDateStr}, 前一个交易日=${prevDateStr}`);
       const klineDays = config.maxHoldDays
 
       // 获取K线数据（使用动态计算的天数）
@@ -272,7 +276,7 @@ class BuySignalBacktestService {
       // 确定仓位
       // 规则1: strong_buy = 标准仓, buy = 标准仓的一半 (通过 signal.positionRatio 传入)
       // 规则2: 市场情绪不好时再降低仓位
-      const buyDayMood = marketMoodService.getMood(buyDateStr) ?? 50;
+      const buyDayMood = marketMoodService.getMood(prevDateStr??signalDateStr) ?? 50;
       const signalPositionRatio = (signal as any).positionRatio || 1;  // 默认为1（标准仓）
       let position = config.basePosition * signalPositionRatio;
 
@@ -305,7 +309,6 @@ class BuySignalBacktestService {
         }
 
         const dayKline = klineData[holdIdx];
-        const dayMood = marketMoodService.getMood(dayKline.date) ?? 50;
 
         // 买入当天（i=0）跳过卖出检查，因为刚买入
         if (i === 0) {
@@ -313,7 +316,7 @@ class BuySignalBacktestService {
         }
 
         // 检查市场情绪恶化
-        if (dayMood < config.marketPanicThreshold) {
+        if (buyDayMood < config.marketPanicThreshold) {
           sellPrice = dayKline.open;  // 情绪恶化开盘卖出
           sellDate = dayKline.date;
           holdDays = i + 1;  // 持仓天数（包含买入当天）
@@ -387,6 +390,8 @@ class BuySignalBacktestService {
         profitAmount: Math.round(profitAmount * 100) / 100,
         exitReason,
         buySignalScore: signal.totalBuyScore || 0,
+        selectionScore: signal.selectionScore || 0,
+        volumeRatio: signal.volumeRatio || 0,
         marketMood: buyDayMood,
       };
     } catch (error) {
@@ -435,6 +440,7 @@ class BuySignalBacktestService {
       strategyType: 'volume_surge',
       // 只回测 "强烈买入" 和 "建议买入" 的标的
       // buySignal: { $in: ['strong_buy', 'buy'] },
+      volumeRatio: { $gte: 2 },
     };
 
     // 从 BuySignal 集合查询数据
@@ -450,6 +456,8 @@ class BuySignalBacktestService {
       strategyType: 'volume_surge',
       strategyName: '强势资金突破',
       totalBuyScore: bs.totalBuyScore || 0,
+      selectionScore: bs.selectionScore || 0,
+      volumeRatio: bs.volumeRatio || 0,
       marketMood: bs.marketMood || 50,
       // 根据 buySignal 类型决定仓位比例
       positionRatio: 1,
@@ -465,23 +473,24 @@ class BuySignalBacktestService {
       // 按日期分组信号
       const signalsByDate: { [date: string]: any[] } = {};
       signals.forEach(signal => {
+        logger.info(`分组信号: 日期 ${signal.date} 股票 ${signal.stockName} 买入评分 ${signal.totalBuyScore} 市场情绪 ${signal.marketMood}`);
         if (!signalsByDate[signal.date]) {
           signalsByDate[signal.date] = [];
         }
         signalsByDate[signal.date].push(signal);
       });
 
-      // 对每天的信号按totalBuyScore排序，并只保留前4个
+      // 对每天的信号按totalBuyScore排序，并只保留前3个
       const filteredSignals: any[] = [];
       Object.keys(signalsByDate).forEach(date => {
         const dailySignals = signalsByDate[date]
           .sort((a, b) => b.totalBuyScore - a.totalBuyScore)
-          .slice(0, finalConfig.maxBuyCount || 4); // 默认每天最多买4只股票
+          .slice(0, finalConfig.maxBuyCount || 3); // 默认每天最多买3只股票
         filteredSignals.push(...dailySignals);
       });
 
       signals = filteredSignals;
-      logger.info(`限制每天最多买入4只股票后剩余 ${signals.length} 条记录`);
+      logger.info(`限制每天最多买入${finalConfig.maxBuyCount}只股票后剩余 ${signals.length} 条记录`);
     }
     
     // === 预加载 K 线数据 ===

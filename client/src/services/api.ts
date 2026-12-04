@@ -1,9 +1,9 @@
 import axios from 'axios';
-import type { 
-  ApiResponse, 
-  MarketOverview, 
-  HotStock, 
-  PeriodStats, 
+import type {
+  ApiResponse,
+  MarketOverview,
+  HotStock,
+  PeriodStats,
   StockDetail,
   MarketIndex,
   Sector,
@@ -13,6 +13,14 @@ import type {
   VolumeSurge,
   VolumeSurgeHistory,
   VolumeSurgeStats,
+  HundredDayHigh,
+  HundredDayHighHistory,
+  HundredDayHighStats,
+  HundredDayHighBacktestConfig,
+  HundredDayHighBacktestResult,
+  HundredDayHighSignal,
+  HundredDayHighSignalStats,
+  HundredDayHighSignalDateItem,
   BuySignal,
   BuySignalStats,
   MarketSentiment,
@@ -23,7 +31,9 @@ import type {
   ConceptLeader,
   ConceptResonanceBacktestResult,
   ConceptResonanceBacktestConfig,
-  ThsConceptHotRankResult
+  ThsConceptHotRankResult,
+  BacktestResultFileItem,
+  BacktestResultData
 } from '../types';
 
 const getErrorMessage = (error: unknown, fallback: string): string => {
@@ -132,7 +142,7 @@ export const marketApi = {
   getHotSectors: (limit: number = 10): Promise<ApiResponse<Sector[]>> => {
     return api.get('/market/sectors', { params: { limit } });
   },
-  
+
   /**
    * 获取历史概念热度排行
    */
@@ -188,6 +198,28 @@ export const adminApi = {
   // 手动更新数据
   manualUpdate: (): Promise<ApiResponse<{ message: string }>> => {
     return api.post('/admin/update');
+  },
+  getThsTicketStatus: (adminKey: string): Promise<ApiResponse<{
+    configured: boolean;
+    hasUser: boolean;
+    updatedAt: string | null;
+    expiresAt: string | null;
+    remainingDays: number | null;
+  }>> => {
+    return api.get('/admin/ths-ticket/status', {
+      headers: { 'X-Admin-Key': adminKey },
+    });
+  },
+  updateThsTicket: (adminKey: string, ticket: string, user?: string): Promise<ApiResponse<{
+    configured: boolean;
+    hasUser: boolean;
+    updatedAt: string | null;
+    expiresAt: string | null;
+    remainingDays: number | null;
+  }>> => {
+    return api.put('/admin/ths-ticket', { ticket, user }, {
+      headers: { 'X-Admin-Key': adminKey },
+    });
   },
 };
 
@@ -247,6 +279,76 @@ export const volumeSurgeApi = {
 };
 
 /**
+ * 百日新高API
+ */
+export const hundredDayHighApi = {
+  // 手动触发扫描
+  scan: (date?: string): Promise<ApiResponse<{ count: number }>> => {
+    return api.post('/hundred-day-high/scan', { date });
+  },
+
+  // 回测
+  backtest: (
+    startDate: string,
+    endDate: string,
+    config: Partial<HundredDayHighBacktestConfig>
+  ): Promise<ApiResponse<HundredDayHighBacktestResult>> => {
+    return api.post('/hundred-day-high/backtest', { startDate, endDate, config });
+  },
+
+  // 获取列表
+  getList: (date?: string): Promise<ApiResponse<HundredDayHigh[]>> => {
+    return api.get('/hundred-day-high/list', { params: { date } });
+  },
+
+  // 获取历史记录
+  getHistory: (days: number = 30): Promise<ApiResponse<HundredDayHighHistory[]>> => {
+    return api.get('/hundred-day-high/history', { params: { days } });
+  },
+
+  // 获取可用日期列表
+  getDates: (): Promise<ApiResponse<string[]>> => {
+    return api.get('/hundred-day-high/dates');
+  },
+
+  // 获取统计数据
+  getStats: (date?: string): Promise<ApiResponse<HundredDayHighStats>> => {
+    return api.get('/hundred-day-high/stats', { params: { date } });
+  },
+
+  // 生成百日新高买入信号
+  generateSignal: (date?: string, minScore: number = 70): Promise<ApiResponse<{ count: number; signals: HundredDayHighSignal[] }>> => {
+    return api.post('/hundred-day-high/signal/generate', { date, minScore });
+  },
+
+  // 批量生成百日新高买入信号
+  batchGenerateSignal: (startDate: string, endDate: string, minScore: number = 70): Promise<ApiResponse<{
+    totalDays: number;
+    successDays: number;
+    failedDays: number;
+    totalGenerated: number;
+    details: { date: string; count: number; error?: string }[];
+  }>> => {
+    return api.post('/hundred-day-high/signal/batch-generate', { startDate, endDate, minScore });
+  },
+
+  // 获取百日新高信号列表
+  getSignalList: (date?: string): Promise<ApiResponse<HundredDayHighSignal[]>> => {
+    return api.get('/hundred-day-high/signal/list', { params: { date } });
+  },
+
+  // 获取百日新高信号统计
+  getSignalStats: (date?: string): Promise<ApiResponse<HundredDayHighSignalStats>> => {
+    return api.get('/hundred-day-high/signal/stats', { params: { date } });
+  },
+
+  // 获取百日新高信号可用日期
+  getSignalAvailableDates: (): Promise<ApiResponse<HundredDayHighSignalDateItem[]>> => {
+    return api.get('/hundred-day-high/signal/available-dates');
+  },
+};
+
+/**
  * 买入信号API
  */
 export const buySignalApi = {
@@ -284,6 +386,21 @@ export const buySignalApi = {
   // 删除指定日期的买入信号数据
   deleteByDate: (dateStr: string): Promise<ApiResponse<{ message: string }>> => {
     return api.delete('/buy-signal/deleteByDate', { params: { date: dateStr } });
+  },
+};
+
+/**
+ * 回测结果分析API
+ */
+export const backtestAnalysisApi = {
+  // 获取回测结果文件列表
+  getResultFiles: (): Promise<ApiResponse<BacktestResultFileItem[]>> => {
+    return api.get('/backtest/results');
+  },
+
+  // 获取指定回测结果文件内容
+  getResultByFile: (fileName: string): Promise<ApiResponse<BacktestResultData>> => {
+    return api.get(`/backtest/results/${encodeURIComponent(fileName)}`);
   },
 };
 
@@ -328,18 +445,18 @@ export const conceptResonanceApi = {
   },
 
   // 获取候选标的列表
-  getList: (date?: string, leaderOnly?: boolean,filter?:string): Promise<ApiResponse<ConceptResonance[]>> => {
-    return api.get('/concept-resonance/list', { params: { date, leaderOnly ,filter, _t: Date.now() } });
+  getList: (date?: string, leaderOnly?: boolean, filter?: string): Promise<ApiResponse<ConceptResonance[]>> => {
+    return api.get('/concept-resonance/list', { params: { date, leaderOnly, filter, _t: Date.now() } });
   },
 
   // 获取统计数据
   getStats: (date?: string): Promise<ApiResponse<ConceptResonanceStats>> => {
-    return api.get('/concept-resonance/stats', { params: { date , _t: Date.now()} });
+    return api.get('/concept-resonance/stats', { params: { date, _t: Date.now() } });
   },
 
   // 获取概念龙头
   getLeaders: (date?: string): Promise<ApiResponse<ConceptLeader[]>> => {
-    return api.get('/concept-resonance/leaders', { params: { date , _t: Date.now()} });
+    return api.get('/concept-resonance/leaders', { params: { date, _t: Date.now() } });
   },
 
   // 获取可用日期列表
@@ -359,8 +476,8 @@ export const conceptResonanceApi = {
 
   // 回测
   backtest: (
-    startDate: string, 
-    endDate: string, 
+    startDate: string,
+    endDate: string,
     config: Partial<ConceptResonanceBacktestConfig>
   ): Promise<ApiResponse<ConceptResonanceBacktestResult>> => {
     return api.post('/concept-resonance/backtest', { startDate, endDate, config });

@@ -210,6 +210,83 @@ export interface VolumeSurgeHistory {
   stocks: VolumeSurge[];
 }
 
+// 百日新高（沿用放量大涨字段结构）
+export interface HundredDayHigh extends VolumeSurge {}
+
+export interface HundredDayHighStats extends VolumeSurgeStats {
+  firstBoardCount: number;
+}
+
+export interface HundredDayHighHistory {
+  date: string;
+  count: number;
+  successCount: number;
+  avgProfit: number;
+  stocks: HundredDayHigh[];
+}
+
+export interface HundredDayHighBacktestConfig {
+  signalFilter: 'all' | 'high_score' | 'first_board' | 'low_risk';
+  selectionScore: number;
+  totalBuyScore: number;
+  basePosition: number;
+  lowRiskPositionFactor: number;
+  mediumRiskPositionFactor: number;
+  highRiskPositionFactor: number;
+  stopLossPercent: number;
+  takeProfitPercent: number;
+  maxHoldDays: number;
+  maxTradesPerDay: number;
+}
+
+export interface HundredDayHighBacktestTradeRecord {
+  stockCode: string;
+  stockName: string;
+  signalDate: string;
+  totalBuyScore?: number;
+  volumeRatio: number;
+  buyDate: string;
+  buyPrice: number;
+  exitDate: string;
+  exitPrice: number;
+  holdDays: number;
+  position: number;
+  riskFactor: number;
+  profitPercent: number;
+  profitAmount: number;
+  exitReason: 'stop_loss' | 'take_profit' | 'max_days' | 'data_end';
+  score: number;
+  strategyScore: number;
+  riskLevel: 'low' | 'medium' | 'high';
+  isFirstBoard: boolean;
+}
+
+export interface HundredDayHighBacktestResult {
+  startDate: string;
+  endDate: string;
+  config: HundredDayHighBacktestConfig;
+  totalTrades: number;
+  winTrades: number;
+  lossTrades: number;
+  winRate: number;
+  totalProfitAmount: number;
+  totalProfitPercent: number;
+  avgProfitPercent: number;
+  avgWinPercent: number;
+  avgLossPercent: number;
+  profitLossRatio: number;
+  totalInvested: number;
+  maxPosition: number;
+  maxDrawdown: number;
+  maxDrawdownPercent: number;
+  maxProfit: number;
+  maxLoss: number;
+  maxConsecutiveWins: number;
+  maxConsecutiveLosses: number;
+  avgHoldDays: number;
+  trades: HundredDayHighBacktestTradeRecord[];
+}
+
 // 买入信号
 export interface BuySignal {
   _id?: string;
@@ -218,7 +295,7 @@ export interface BuySignal {
   stockName: string;
   
   // 策略关联
-  strategyType: 'volume_surge' | 'breakthrough' | 'limit_up' | 'ma_crossover';
+  strategyType: 'volume_surge' | 'breakthrough' | 'limit_up' | 'ma_crossover' | 'concept_resonance' | 'hundred_day_high';
   strategyName: string;
   sourceId?: string;
   selectionDate: string;
@@ -262,6 +339,7 @@ export interface BuySignal {
   sectorLinkScore: number;
   sealStrengthScore: number;
   technicalScore: number;
+  trendScore: number;
   totalBuyScore: number;
   
   // 买入决策
@@ -289,6 +367,18 @@ export interface BuySignalStats {
   hold: number;
   pass: number;
   avgScore: number;
+}
+
+export interface HundredDayHighSignal extends BuySignal {
+  strategyType: 'hundred_day_high';
+}
+
+export interface HundredDayHighSignalStats extends BuySignalStats {}
+
+export interface HundredDayHighSignalDateItem {
+  date: string;
+  hasSignal: boolean;
+  candidateCount: number;
 }
 
 // 市场情绪
@@ -352,6 +442,79 @@ export interface ApiResponse<T> {
   total?: number;
   page?: number;
   pageSize?: number;
+}
+
+// 回测分析文件项
+export interface BacktestResultFileItem {
+  fileName: string;
+  size: number;
+  sizeKb: number;
+  modifiedAt: string;
+}
+
+// 回测配置
+export interface BacktestResultConfig {
+  signalFilter?: 'strong_buy' | 'buy' | 'all';
+  minSignalScore?: number;
+  basePosition?: number;
+  lowMoodPositionRatio?: number;
+  marketMoodThreshold?: number;
+  stopLossPercent?: number;
+  takeProfitPercent?: number;
+  maxHoldDays?: number;
+  marketPanicThreshold?: number;
+  maxBuyCount?: number;
+  [key: string]: number | string | boolean | undefined;
+}
+
+export type BacktestExitReason = 'stop_loss' | 'take_profit' | 'max_days' | 'market_panic' | 'data_end';
+
+// 回测交易记录
+export interface BacktestTradeRecord {
+  stockCode: string;
+  stockName: string;
+  strategyType?: string;
+  strategyName?: string;
+  buyDate: string;
+  buyPrice: number;
+  sellDate: string;
+  sellPrice: number;
+  holdDays: number;
+  position: number;
+  profitPercent: number;
+  profitAmount: number;
+  exitReason: BacktestExitReason | string;
+  buySignalScore?: number;
+  selectionScore?: number;
+  volumeRatio?: number;
+  marketMood?: number;
+}
+
+// 回测结果
+export interface BacktestResultData {
+  startDate: string;
+  endDate: string;
+  config: BacktestResultConfig;
+  totalTrades: number;
+  winTrades: number;
+  lossTrades: number;
+  winRate: number;
+  totalProfitAmount?: number;
+  totalProfitPercent: number;
+  avgProfitPercent: number;
+  avgWinPercent: number;
+  avgLossPercent: number;
+  profitLossRatio: number;
+  totalInvested?: number;
+  maxDrawdown?: number;
+  maxDrawdownPercent?: number;
+  maxProfit: number;
+  maxLoss: number;
+  maxConsecutiveWins: number;
+  maxConsecutiveLosses: number;
+  avgHoldDays: number;
+  equityCurve: { date: string; equity: number }[];
+  trades: BacktestTradeRecord[];
 }
 
 // ==========================================

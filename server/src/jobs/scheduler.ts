@@ -1,6 +1,9 @@
 import cron from 'node-cron';
-import { dataFetchService, priceBreakthroughService, tradingSignalService, marketSentimentService, volumeSurgeService, tradingCalendarService, marketMoodService, conceptResonanceService } from '../services';
-import { buySignalService } from '../services/buySignalService';
+import { dataFetchService, priceBreakthroughService, tradingSignalService, marketSentimentService, tradingCalendarService, marketMoodService, conceptResonanceService, wechatWorkNotifyService } from '../services';
+import type { WeChatStockSignalSummary } from '../services';
+import { volumeSurgeService } from '../services/volumeSurgeServiceV2'
+import { buySignalService } from '../services/buySignalServiceV3';
+import { hundredDayHighService } from '../services/newHeightService';
 import { thsConceptHotRankService } from '../services/thsConceptHotRankService';
 import { updateCodeKline } from './updateCodeKline';
 import { groupService } from '../services/groupService';
@@ -19,7 +22,7 @@ import { autoPush } from './autoGit';
  * 
  * =================== 竞价后任务 (上午9:25:18) ===================
  * 1. 集合竞价后更新入场信号任务 - 每个交易日 09:25:18 执行
- *    更新今日信号的入场条件，包括价格突破策略与放量大涨策略，并更新市场情绪数据
+ *    更新今日信号的入场条件，包括价格突破策略、放量大涨策略、主线共振策略与百日新高策略，并更新市场情绪数据
  * 
  * =================== 盘中任务 (上午9:30-下午15:00) ===================
  * 1. 热搜股票更新任务 - 交易日每15分钟执行一次（9:30-15:00）
@@ -34,8 +37,8 @@ import { autoPush } from './autoGit';
  *    获取当日市场情绪数据
  * 4. 价格突破扫描任务 - 每个交易日 15:30 执行
  *    扫描当天的价格突破股票
- * 5. 盘后信号生成任务 - 每个交易日 15:35 执行
- *    生成次日备选标的，包含多个策略（价格突破、放量大涨等）
+ * 5. 百日新高扫描任务 - 每个交易日收盘后执行
+ *    扫描当天的百日新高备选标的
  * 
  * =================== 晚间任务 (晚上23:58) ===================
  * 1. 每日热搜板块更新任务 - 每天 23:58 执行
@@ -60,24 +63,26 @@ export class JobScheduler {
 
   // 自动推送任务
   private autoPushJob: cron.ScheduledTask | null = null;
+  private ticketExpiryReminderJob: cron.ScheduledTask | null = null;
 
   /**
    * 启动所有定时任务
    */
   async start () {
+    // 获取市场情绪数据并更新缓存（确保在任务开始前就有最新的市场情绪数据）
+    await this.getMarketMoodJob();
     // 初始化交易日历服务
     await tradingCalendarService.init();
-    // 初始化市场情绪服务
-    await marketMoodService.init();
 
     // 按时间段启动各类任务
     this.startPreMarketJobs();
     this.startPostAuctionJobs();
-    this.startMarketHoursJobs();
+    this.startHotStockUpdateJob();
     this.startAfterMarketJobs();
     this.startNightJobs();
     this.startDailyKlineUpdateJob();
     this.startAutoPushJob();
+    this.startTicketExpiryReminderJob();
 
     logger.info('定时任务已启动');
   }
@@ -126,6 +131,11 @@ export class JobScheduler {
       this.autoPushJob = null;
     }
 
+    if (this.ticketExpiryReminderJob) {
+      this.ticketExpiryReminderJob.stop();
+      this.ticketExpiryReminderJob = null;
+    }
+
     logger.info('定时任务已停止');
   }
 
@@ -145,15 +155,6 @@ export class JobScheduler {
   private startPostAuctionJobs () {
     // 集合竞价后更新入场信号任务
     this.startAuctionUpdateJob();
-  }
-
-  /**
-   * 盘中任务 (上午9:30-下午15:00)
-   * ==================================================
-   */
-  private startMarketHoursJobs () {
-    // 热搜股票更新任务
-    this.startHotStockUpdateJob();
   }
 
   /**
@@ -197,11 +198,12 @@ export class JobScheduler {
 
   /**
    * 每日热搜板块更新任务
-   * 时间: 每天 30分钟执行一次
+   * 时间: 每天 23:58 执行
    * 功能: 更新并缓存每日热搜概念和行业板块数据
    */
   private startDailyConceptUpdateJob () {
-    const cronExpression = '*/30 * * * *';
+    // 每天 23:58 执行
+    const cronExpression = '58 23 * * *';
 
     this.dailyConceptUpdateJob = cron.schedule(cronExpression, async () => {
       try {
@@ -226,6 +228,19 @@ export class JobScheduler {
     logger.info(`每日热搜板块更新任务已配置，Cron表达式: ${cronExpression}`);
   }
 
+  async getMarketMoodJob () {
+    logger.info('早间市场情绪缓存更新开始');
+    const moodSuccess = await marketMoodService.updateCache();
+    if (moodSuccess) {
+      const moodStatus = marketMoodService.getCacheStatus();
+      logger.info(`早间市场情绪更新成功，共缓存 ${moodStatus.count} 条数据，最新日期: ${moodStatus.latestDay}`);
+    } else {
+      logger.warn('早间市场情绪更新失败，将继续使用旧缓存');
+    }
+    // 初始化市场情绪服务（确保已初始化）
+    await marketMoodService.init();
+  }
+
   /**
    * 早间市场情绪数据更新任务
    * 时间: 每天 08:18 执行
@@ -237,16 +252,8 @@ export class JobScheduler {
       try {
         // 更新市场情绪缓存
         logger.info('开始执行早间市场情绪更新任务');
-        logger.info('早间市场情绪缓存更新开始');
-        const moodSuccess = await marketMoodService.updateCache();
-        if (moodSuccess) {
-          const moodStatus = marketMoodService.getCacheStatus();
-          logger.info(`早间市场情绪更新成功，共缓存 ${moodStatus.count} 条数据，最新日期: ${moodStatus.latestDay}`);
-        } else {
-          logger.warn('早间市场情绪更新失败，将继续使用旧缓存');
-        }
-        // 初始化市场情绪服务（确保已初始化）
-        await marketMoodService.init();
+        await this.getMarketMoodJob();
+
         // 更新K线缓存
         // 获取上一个交易
         const today = dayjs().format('YYYY-MM-DD');
@@ -278,6 +285,13 @@ export class JobScheduler {
 
     this.auctionJob = cron.schedule(cronExpression, async () => {
       const today = formatDate(new Date(), 'YYYYMMDD');
+      if (!tradingCalendarService.isTradingDayByDate()) {
+        logger.info('非交易日，跳过集合竞价后入场条件更新');
+        return;
+      }
+
+      const notificationSummaries: WeChatStockSignalSummary[] = [];
+
       // 1. 放量大涨策略
       try {
         logger.info('开始执行集合竞价后【放量大涨策略】入场条件更新');
@@ -286,13 +300,17 @@ export class JobScheduler {
         // 按totalBuyScore排序
         volumeSurgeResult.sort((a, b) => b.totalBuyScore - a.totalBuyScore);
         // 取前3只股票作为当天的放量大涨股票添加到当天的分组中
-        const topThree = volumeSurgeResult.filter(item => item.totalBuyScore > 70).slice(0,3).map(signal => signal.stockCode);
+        const topThree = volumeSurgeResult
+          .filter(item => item.totalBuyScore > 40)
+          .slice(0, 3)
+          .map(signal => signal.stockCode);
         // 将 topThree 股票添加到当天的放量大涨分组中
         if (topThree.length > 0) {
           // 创建分组：${日期}-放量大涨
           logger.info(`[放量大涨] 今日放量大涨股票: ${topThree.join(', ')}`);
           const groupId = await groupService.createGroup(`${today}-放量大涨`);
           await groupService.addStocksToGroup(groupId, topThree);
+          notificationSummaries.push({ strategy: '放量大涨', stockCodes: topThree });
         }
       } catch (error) {
         logger.error(`[放量大涨] 生成失败: ${(error as Error).message}`);
@@ -304,13 +322,17 @@ export class JobScheduler {
         const conceptResonanceResult = await conceptResonanceService.getBuySignalList({ dateStr: today });
         logger.info(`[主线共振] 生成完成，共 ${conceptResonanceResult.length} 个信号，入场日=${today}`);
         // 取前3只股票作为当天的主线共振股票添加到当天的分组中
-        const topThree = conceptResonanceResult.filter(item => item.strategyScore > 88).map(signal => signal.stockCode);
+        const topThree = conceptResonanceResult
+          .filter(item => item.strategyScore > 88)
+          .slice(0, 3)
+          .map(signal => signal.stockCode);
         // 将 topThree 股票添加到当天的主线共振分组中
         if (topThree.length > 0) {
           // 创建分组：${日期}-主线共振
           logger.info(`[主线共振] 今日主线共振股票: ${topThree.join(', ')}`);
           const groupId = await groupService.createGroup(`${today}-主线共振`);
           await groupService.addStocksToGroup(groupId, topThree);
+          notificationSummaries.push({ strategy: '主线共振', stockCodes: topThree });
         }
       } catch (error) {
         logger.error(`[主线共振] 生成失败: ${(error as Error).message}`);
@@ -319,19 +341,53 @@ export class JobScheduler {
 
       // 3. 价格突破策略
       try {
-        // 检查是否是交易日（使用交易日历服务，支持节假日判断）
-        if (!tradingCalendarService.isTradingDayByDate()) {
-          logger.info('非交易日，跳过入场条件更新');
-          return;
-        }
-
         logger.info('开始执行集合竞价后【价格突破策略】入场条件更新');
         await tradingSignalService.generateSignalsForEntryDate(today);
         const result = await tradingSignalService.updateSignalsAfterAuction(today);
 
         logger.info(`入场条件更新完成: 可入场=${result.ready}, 部分满足=${result.partial}, 不满足=${result.rejected}`);
+        if (result.ready > 0) {
+          // 过虑出满足条件的股票，按策略评分排序，取前3只股票作为当天的价格突破股票添加到当天的分组中
+          const topThree = result.signals
+            .filter(item => item.status === 'ready')
+            .sort((a, b) => (b.entryScore || 0) - (a.entryScore || 0))
+            .slice(0, 3)
+            .map(signal => signal.stockCode);
+          logger.info(`[价格突破] 今日价格突破股票: ${topThree.join(', ')}`);
+          const groupId = await groupService.createGroup(`${today}-新高T+2`);
+          await groupService.addStocksToGroup(groupId, topThree);
+          notificationSummaries.push({ strategy: '价格突破', stockCodes: topThree });
+        }
+
       } catch (error) {
         logger.error(`入场条件更新失败: ${(error as Error).message}`);
+      }
+
+      try {
+        await wechatWorkNotifyService.sendStockSignalSummary(today, notificationSummaries);
+      } catch (error) {
+        logger.error(`[企业微信通知] 推送失败: ${(error as Error).message}`);
+      }
+
+      // 4. 百日新高策略
+      try {
+        logger.info('开始执行集合竞价后【百日新高策略】买入信号生成');
+        const hundredDayHighSignals = await hundredDayHighService.generateSignals(today, 40);
+        logger.info(`[百日新高] 生成完成，共 ${hundredDayHighSignals.length} 个信号，入场日=${today}`);
+
+        hundredDayHighSignals.sort((a, b) => Number(b.totalBuyScore || 0) - Number(a.totalBuyScore || 0));
+
+        const buySignalCodes = hundredDayHighSignals
+          .filter((signal) => ['strong_buy', 'buy'].includes(String(signal.buySignal || '')) && Number(signal.totalBuyScore || 0) >= 40)
+          .map((signal) => signal.stockCode);
+
+        if (buySignalCodes.length > 0) {
+          logger.info(`[百日新高] 今日百日新高买入信号: ${buySignalCodes.join(', ')}`);
+          const groupId = await groupService.createGroup(`${today}-放量新高T+1`);
+          await groupService.addStocksToGroup(groupId, buySignalCodes);
+        }
+      } catch (error) {
+        logger.error(`[百日新高] 生成失败: ${(error as Error).message}`);
       }
 
     }, {
@@ -351,6 +407,8 @@ export class JobScheduler {
 
     this.updateJob = cron.schedule(cronExpression, async () => {
       try {
+        // 更新概念热度排名
+        await thsConceptHotRankService.fetchConceptHotRank();
         // 检查是否是交易日（使用交易日历服务，支持节假日判断）
         if (!tradingCalendarService.isTradingDayByDate()) {
           logger.info('非交易日，跳过更新');
@@ -380,10 +438,9 @@ export class JobScheduler {
    * 交易日历更新任务
    * 时间: 每天 15:20 执行（收盘后）
    */
-  private startTradingCalendarJob () {
+  private async startTradingCalendarJob () {
     // 每天15:20执行（收盘后20分钟，确保数据稳定）
     const cronExpression = '20 15 * * *';
-
     this.tradingCalendarJob = cron.schedule(cronExpression, async () => {
       try {
         // 1. 更新交易日历
@@ -416,11 +473,11 @@ export class JobScheduler {
 
   /**
    * 收盘后串行任务 (按顺序执行各项任务)
-   * 时间: 每个交易日15:30之后
+   * 时间: 每个交易日17:18之后
    */
   private startAfterMarketSequentialJobs () {
     // 在15:30执行，将各项收盘后任务串行执行
-    const cronExpression = '30 15 * * 1-5';
+    const cronExpression = '18 17 * * 1-5';
 
     this.afterMarketJob = cron.schedule(cronExpression, async () => {
       try {
@@ -431,6 +488,8 @@ export class JobScheduler {
         }
 
         logger.info('开始执行收盘后串行任务');
+        // 获取市场情绪数据并更新缓存（确保有最新的市场情绪数据）
+        await this.getMarketMoodJob();
 
         // 1. 强势资金突破（放量大涨）扫描任务 (原15:31)
         try {
@@ -485,6 +544,16 @@ export class JobScheduler {
           logger.error(`【第5步失败】主线共振扫描任务失败: ${(error as Error).message}`);
         }
 
+        // 6. 百日新高扫描任务
+        try {
+          logger.info('【第6步】开始执行百日新高备选标的扫描任务');
+          const today = formatDate(new Date(), 'YYYYMMDD');
+          const count = await hundredDayHighService.scanAndSave(today);
+          logger.info(`【第6步完成】百日新高扫描任务完成，共发现 ${count} 只备选标的`);
+        } catch (error) {
+          logger.error(`【第6步失败】百日新高扫描任务失败: ${(error as Error).message}`);
+        }
+
         logger.info('所有收盘后串行任务执行完毕');
       } catch (error) {
         logger.error(`收盘后串行任务执行失败: ${(error as Error).message}`);
@@ -528,6 +597,54 @@ export class JobScheduler {
     })
 
     logger.info(`自动推送到GitHub任务已配置，Cron表达式: ${cronExpression}`);
+  }
+
+  /**
+   * 同花顺 Ticket 到期提醒
+   * 默认每天上午09:00执行，到期前5天开始每天提醒。
+   */
+  private startTicketExpiryReminderJob () {
+    const cronExpression = process.env.THS_TICKET_REMINDER_CRON || '0 9 * * *';
+    this.ticketExpiryReminderJob = cron.schedule(cronExpression, async () => {
+      try {
+        const expiresAtText = process.env.THS_TICKET_EXPIRES_AT?.trim();
+        const webhookUrl = process.env.WECHAT_TICKET_BOT_WEBHOOK?.trim() || '';
+        const reminderDays = Number(process.env.THS_TICKET_REMINDER_DAYS || 5);
+
+        if (!expiresAtText || !/^\d{4}-\d{2}-\d{2}$/.test(expiresAtText)) {
+          logger.error('[Ticket提醒] THS_TICKET_EXPIRES_AT 未配置或格式不是 YYYY-MM-DD');
+          return;
+        }
+
+        if (!Number.isInteger(reminderDays) || reminderDays < 0) {
+          logger.error('[Ticket提醒] THS_TICKET_REMINDER_DAYS 必须是非负整数');
+          return;
+        }
+
+        const expiresAt = dayjs(expiresAtText).startOf('day');
+        if (!expiresAt.isValid()) {
+          logger.error('[Ticket提醒] THS_TICKET_EXPIRES_AT 不是有效日期');
+          return;
+        }
+
+        const remainingDays = expiresAt.diff(dayjs().startOf('day'), 'day');
+        if (remainingDays > reminderDays) {
+          return;
+        }
+
+        await wechatWorkNotifyService.sendTicketExpiryReminder(
+          expiresAtText,
+          remainingDays,
+          webhookUrl
+        );
+      } catch (error) {
+        logger.error(`[Ticket提醒] 提醒失败: ${(error as Error).message}`);
+      }
+    }, {
+      timezone: 'Asia/Shanghai',
+    });
+
+    logger.info(`Ticket到期提醒任务已配置，Cron表达式: ${cronExpression}`);
   }
 }
 
