@@ -2589,3 +2589,21 @@ Please move or remove them before you merge.
 Aborting
 
 2026-10-27 09:26:18 [ERROR]: 问财查询失败: Request failed with status code 403
+2026-12-04 08:57:57 [ERROR]: 获取热门板块失败: socket hang up
+2026-12-04 08:58:19 [ERROR]: 获取热门板块失败: socket hang up
+2026-12-04 09:26:19 [ERROR]: 问财查询失败: Request failed with status code 403
+2026-12-04 10:03:08 [ERROR]: 获取热门板块失败: socket hang up
+2026-12-04 15:40:03 [ERROR]: 获取同花顺板块热度排行失败: Request failed with status code 504
+2026-12-04 15:40:03 [ERROR]: 热搜股票更新任务失败: Request failed with status code 504
+2026-12-04 17:18:18 [ERROR]: 问财接口请求失败: Request failed with status code 403
+2026-12-04 17:18:18 [ERROR]: [ConceptResonance] 问财API调用失败: Request failed with status code 403
+2026-12-04 17:18:28 [ERROR]: [ConceptResonance] 问财API调用失败: Request failed with status code 403
+2026-12-04 17:18:37 [ERROR]: [ConceptResonance] 问财API调用失败: Request failed with status code 403
+2026-12-04 21:42:12 [ERROR]: 获取热门板块失败: socket hang up
+2026-12-04 21:47:13 [ERROR]: 获取热门板块失败: socket hang up
+2026-12-04 21:53:32 [ERROR]: 获取热门板块失败: socket hang up
+2026-12-04 21:58:33 [ERROR]: 获取热门板块失败: socket hang up
+2026-12-04 22:03:33 [ERROR]: 获取热门板块失败: socket hang up
+2026-12-04 22:08:33 [ERROR]: 获取热门板块失败: socket hang up
+2026-12-04 22:13:33 [ERROR]: 获取热门板块失败: socket hang up
+2026-12-04 22:18:33 [ERROR]: 获取热门板块失败: socket hang up
