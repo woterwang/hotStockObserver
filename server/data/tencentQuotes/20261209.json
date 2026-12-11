@@ -1,0 +1,67 @@
+[
+  [
+    "600353",
+    {
+      "openTimes": "20261209092554",
+      "openPrice": 17.78,
+      "openChangePercent": -0.89,
+      "openVolume": 505300,
+      "openVolumeRatio": 7.55,
+      "auctionAmount": 8984234,
+      "auctionAmountRatio": -0.8918617614269788,
+      "isLimitUp": false
+    }
+  ],
+  [
+    "600118",
+    {
+      "openTimes": "20261209092547",
+      "openPrice": 51.25,
+      "openChangePercent": -1,
+      "openVolume": 219800,
+      "openVolumeRatio": 9.41,
+      "auctionAmount": 11264750,
+      "auctionAmountRatio": -1.0044427274483292,
+      "isLimitUp": false
+    }
+  ],
+  [
+    "002261",
+    {
+      "openTimes": "20261209092500",
+      "openPrice": 35.9,
+      "openChangePercent": 0.96,
+      "openVolume": 5979700,
+      "openVolumeRatio": 17.2,
+      "auctionAmount": 214669938,
+      "auctionAmountRatio": 0.9555228786528137,
+      "isLimitUp": false
+    }
+  ],
+  [
+    "688636",
+    {
+      "openTimes": "20261209092558",
+      "openPrice": 26.3,
+      "openChangePercent": -1.24,
+      "openVolume": 57818000,
+      "openVolumeRatio": 3.04,
+      "auctionAmount": 15206134,
+      "auctionAmountRatio": -99.0123920390537,
+      "isLimitUp": false
+    }
+  ],
+  [
+    "688535",
+    {
+      "openTimes": "20261209092600",
+      "openPrice": 102.8,
+      "openChangePercent": -3.02,
+      "openVolume": 32847900,
+      "openVolumeRatio": 6.52,
+      "auctionAmount": 33767641,
+      "auctionAmountRatio": -99.03018868498931,
+      "isLimitUp": false
+    }
+  ]
+]

@@ -1,0 +1,99 @@
+2026-12-05 00:51:57 [ERROR]: 获取热门板块失败: socket hang up
+2026-12-05 00:52:14 [ERROR]: 获取热门板块失败: socket hang up
+2026-12-05 01:02:20 [ERROR]: 获取热门板块失败: socket hang up
+2026-12-07 01:00:05 [ERROR]: autoPush 执行失败: Updating b987a9e..a64017e
+From github.com:woterwang/hotStockObserver
+ * branch            feat/add_ngnix -> FETCH_HEAD
+   b987a9e..a64017e  feat/add_ngnix -> origin/feat/add_ngnix
+error: Your local changes to the following files would be overwritten by merge:
+	server/data/market_mood.json
+	server/data/trading_calendar.json
+Please commit your changes or stash them before you merge.
+Aborting
+
+2026-12-07 01:00:05 [ERROR]: 自动推送到GitHub任务失败: Updating b987a9e..a64017e
+From github.com:woterwang/hotStockObserver
+ * branch            feat/add_ngnix -> FETCH_HEAD
+   b987a9e..a64017e  feat/add_ngnix -> origin/feat/add_ngnix
+error: Your local changes to the following files would be overwritten by merge:
+	server/data/market_mood.json
+	server/data/trading_calendar.json
+Please commit your changes or stash them before you merge.
+Aborting
+
+2026-12-07 09:45:13 [ERROR]: 获取同花顺板块热度排行失败: Request failed with status code 502
+2026-12-07 09:45:13 [ERROR]: 热搜股票更新任务失败: Request failed with status code 502
+2026-12-07 17:19:01 [ERROR]: 获取同花顺个股概念失败(002086): 同花顺接口返回错误: concept detail is empty
+2026-12-08 01:00:03 [ERROR]: autoPush 执行失败: Updating b987a9e..a64017e
+From github.com:woterwang/hotStockObserver
+ * branch            feat/add_ngnix -> FETCH_HEAD
+error: Your local changes to the following files would be overwritten by merge:
+	server/data/market_mood.json
+	server/data/trading_calendar.json
+Please commit your changes or stash them before you merge.
+Aborting
+
+2026-12-08 01:00:03 [ERROR]: 自动推送到GitHub任务失败: Updating b987a9e..a64017e
+From github.com:woterwang/hotStockObserver
+ * branch            feat/add_ngnix -> FETCH_HEAD
+error: Your local changes to the following files would be overwritten by merge:
+	server/data/market_mood.json
+	server/data/trading_calendar.json
+Please commit your changes or stash them before you merge.
+Aborting
+
+2026-12-09 01:00:04 [ERROR]: autoPush 执行失败: Updating b987a9e..a64017e
+From github.com:woterwang/hotStockObserver
+ * branch            feat/add_ngnix -> FETCH_HEAD
+error: Your local changes to the following files would be overwritten by merge:
+	server/data/market_mood.json
+	server/data/trading_calendar.json
+Please commit your changes or stash them before you merge.
+Aborting
+
+2026-12-09 01:00:04 [ERROR]: 自动推送到GitHub任务失败: Updating b987a9e..a64017e
+From github.com:woterwang/hotStockObserver
+ * branch            feat/add_ngnix -> FETCH_HEAD
+error: Your local changes to the following files would be overwritten by merge:
+	server/data/market_mood.json
+	server/data/trading_calendar.json
+Please commit your changes or stash them before you merge.
+Aborting
+
+2026-12-09 09:26:18 [ERROR]: 问财查询失败: Request failed with status code 502
+2026-12-10 01:00:04 [ERROR]: autoPush 执行失败: Updating b987a9e..a64017e
+From github.com:woterwang/hotStockObserver
+ * branch            feat/add_ngnix -> FETCH_HEAD
+error: Your local changes to the following files would be overwritten by merge:
+	server/data/market_mood.json
+	server/data/trading_calendar.json
+Please commit your changes or stash them before you merge.
+Aborting
+
+2026-12-10 01:00:04 [ERROR]: 自动推送到GitHub任务失败: Updating b987a9e..a64017e
+From github.com:woterwang/hotStockObserver
+ * branch            feat/add_ngnix -> FETCH_HEAD
+error: Your local changes to the following files would be overwritten by merge:
+	server/data/market_mood.json
+	server/data/trading_calendar.json
+Please commit your changes or stash them before you merge.
+Aborting
+
+2026-12-11 01:00:05 [ERROR]: autoPush 执行失败: Updating b987a9e..a64017e
+From github.com:woterwang/hotStockObserver
+ * branch            feat/add_ngnix -> FETCH_HEAD
+error: Your local changes to the following files would be overwritten by merge:
+	server/data/market_mood.json
+	server/data/trading_calendar.json
+Please commit your changes or stash them before you merge.
+Aborting
+
+2026-12-11 01:00:05 [ERROR]: 自动推送到GitHub任务失败: Updating b987a9e..a64017e
+From github.com:woterwang/hotStockObserver
+ * branch            feat/add_ngnix -> FETCH_HEAD
+error: Your local changes to the following files would be overwritten by merge:
+	server/data/market_mood.json
+	server/data/trading_calendar.json
+Please commit your changes or stash them before you merge.
+Aborting
+
