@@ -3398,3 +3398,87 @@ Aborting
 2026-12-11 17:19:04 [INFO]: 【第6步完成】百日新高扫描任务完成，共发现 2 只备选标的
 2026-12-11 17:19:04 [INFO]: 所有收盘后串行任务执行完毕
 2026-12-11 17:19:04 [INFO]: [GroupService] 添加成功, added=2, version=46310
+2026-12-11 21:23:13 [INFO]: [ConceptResonance] 获取选股列表，日期: 20261211 undefined undefined
+2026-12-11 21:23:51 [INFO]: [ConceptResonance] 获取选股列表，日期: 20261207 undefined undefined
+2026-12-11 21:27:08 [INFO]: [ConceptResonance] 获取选股列表，日期: 20261211 undefined undefined
+2026-12-11 21:27:15 [INFO]: [ConceptResonance] 开始回测，日期范围: 20261201 - 20261208
+2026-12-11 21:27:15 [INFO]: [ConceptResonance] 回测参数: {"signalFilter":"high_score","minConceptScore":30,"minTotalScore":70,"basePosition":50000,"stopLossPercent":0.05,"takeProfitPercent":0.15,"maxHoldDays":3,"leaderBonus":0.5}
+2026-12-11 21:27:15 [INFO]: prevDateStr
+2026-12-11 21:27:15 [INFO]: [ConceptResonance] 20261201 从 20261130 获取 0 条候选数据
+2026-12-11 21:27:15 [INFO]: [ConceptResonance] 20261201 生成 0 条信号数据
+2026-12-11 21:27:15 [INFO]: prevDateStr
+2026-12-11 21:27:15 [INFO]: [ConceptResonance] 20261202 从 20261201 获取 0 条候选数据
+2026-12-11 21:27:15 [INFO]: [ConceptResonance] 20261202 生成 0 条信号数据
+2026-12-11 21:27:15 [INFO]: prevDateStr
+2026-12-11 21:27:15 [INFO]: [ConceptResonance] 20261203 从 20261202 获取 0 条候选数据
+2026-12-11 21:27:15 [INFO]: [ConceptResonance] 20261203 生成 0 条信号数据
+2026-12-11 21:27:15 [INFO]: prevDateStr
+2026-12-11 21:27:15 [INFO]: [ConceptResonance] 20261204 从 20261203 获取 0 条候选数据
+2026-12-11 21:27:15 [INFO]: [ConceptResonance] 20261204 生成 0 条信号数据
+2026-12-11 21:27:15 [INFO]: prevDateStr
+2026-12-11 21:27:15 [INFO]: [ConceptResonance] 20261207 从 20261204 获取 0 条候选数据
+2026-12-11 21:27:15 [INFO]: [ConceptResonance] 20261207 生成 0 条信号数据
+2026-12-11 21:27:15 [INFO]: [ConceptResonance] 20261208 已存在 1 条信号数据，直接返回
+2026-12-11 21:27:15 [INFO]: [ConceptResonance] 筛选后候选标的: 1 / 1
+2026-12-11 21:27:15 [INFO]: [ConceptResonance] 过虑后候选标的: 1 / 1
+2026-12-11 21:27:15 [INFO]: [ConceptResonance] 每天取前3支股票后候选标的: 20261208 600381 青海春天
+2026-12-11 21:27:15 [INFO]: [ConceptResonance] 每天取前3支股票后候选标的: 1 / 1
+2026-12-11 21:27:15 [INFO]: [ConceptResonance][Backtest] 回测 20261208 600381 青海春天
+2026-12-11 21:27:15 [INFO]: 🚀 ~ :353 ~ KlineCacheService ~ getKlinesByStartDay ~ endDateStr:
+2026-12-11 21:27:15 [WARN]: [K线缓存] 600381 结束日期 20261214 不在历史范围内，直接跳过
+2026-12-11 21:27:15 [INFO]: [backtestStock] 600381 无K线数据
+2026-12-11 21:27:42 [INFO]: [百日新高] 开始回测，日期范围: 20261201 - 20261208
+2026-12-11 21:27:42 [INFO]: [百日新高回测] 开始回测，日期范围: 20261201-20261208，交易日: 6
+2026-12-11 21:27:42 [INFO]: [百日新高回测] 20261202 无 selectionScore>=40 且 totalBuyScore>=40 的信号
+2026-12-11 21:27:42 [INFO]: [百日新高回测] 20261203 无 selectionScore>=40 且 totalBuyScore>=40 的信号
+2026-12-11 21:27:42 [INFO]: [百日新高回测] 20261204 无 selectionScore>=40 且 totalBuyScore>=40 的信号
+2026-12-11 21:27:42 [INFO]: [百日新高回测] 20261207 无 selectionScore>=40 且 totalBuyScore>=40 的信号
+2026-12-11 21:27:42 [INFO]: [百日新高回测] 20261208 无 selectionScore>=40 且 totalBuyScore>=40 的信号
+2026-12-11 21:27:42 [INFO]: 🚀 ~ :353 ~ KlineCacheService ~ getKlinesByStartDay ~ endDateStr:
+2026-12-11 21:27:42 [WARN]: [K线缓存] 002268 结束日期 20261223 不在历史范围内，直接跳过
+2026-12-11 21:27:42 [INFO]: 🚀 ~ :353 ~ KlineCacheService ~ getKlinesByStartDay ~ endDateStr:
+2026-12-11 21:27:42 [WARN]: [K线缓存] 603355 结束日期 20261223 不在历史范围内，直接跳过
+2026-12-11 21:27:42 [INFO]: [百日新高回测] 候选股票存在，但无有效交易记录
+2026-12-11 23:58:00 [INFO]: 开始执行每日热搜板块更新任务
+2026-12-11 23:58:00 [INFO]: 正在获取并缓存概念板块热度排行...
+2026-12-11 23:58:00 [INFO]: [concept-hot-rank] 数据已缓存: /codes/hotStockObserver/server/data/concept_cache/20261211_concept.json
+2026-12-11 23:58:00 [INFO]: 正在获取并缓存行业板块热度排行...
+2026-12-11 23:58:00 [INFO]: [concept-hot-rank] 数据已缓存: /codes/hotStockObserver/server/data/concept_cache/20261211_industry.json
+2026-12-11 23:58:00 [INFO]: 每日热搜板块更新任务完成
+2026-12-12 08:18:00 [INFO]: 开始执行早间市场情绪更新任务
+2026-12-12 08:18:00 [INFO]: 早间市场情绪缓存更新开始
+2026-12-12 08:18:00 [INFO]: 从龙虎榜API获取到 1000 条市场情绪数据
+2026-12-12 08:18:00 [INFO]: 市场情绪缓存已更新，共 1005 条数据，新增 0 条
+2026-12-12 08:18:00 [INFO]: 早间市场情绪更新成功，共缓存 1005 条数据，最新日期: 20261211
+2026-12-12 08:18:00 [INFO]: 开始更新前一交易日(20261211)的K线缓存...
+2026-12-12 08:18:00 [INFO]: 前一交易日(20261211)的K线缓存更新完成
+2026-12-12 15:20:00 [INFO]: 开始更新交易日历缓存
+2026-12-12 15:20:00 [INFO]: 从接口获取到 780 个交易日
+2026-12-12 15:20:00 [INFO]: 交易日历缓存已更新，本地 895 + 新获取 780 => 合并后 895（净新增 0）
+2026-12-12 15:20:00 [INFO]: 交易日历更新成功，共缓存 895 个交易日
+2026-12-12 23:58:00 [INFO]: 开始执行每日热搜板块更新任务
+2026-12-12 23:58:00 [INFO]: 正在获取并缓存概念板块热度排行...
+2026-12-12 23:58:00 [INFO]: [concept-hot-rank] 数据已缓存: /codes/hotStockObserver/server/data/concept_cache/20261212_concept.json
+2026-12-12 23:58:00 [INFO]: 正在获取并缓存行业板块热度排行...
+2026-12-12 23:58:00 [INFO]: [concept-hot-rank] 数据已缓存: /codes/hotStockObserver/server/data/concept_cache/20261212_industry.json
+2026-12-12 23:58:00 [INFO]: 每日热搜板块更新任务完成
+2026-12-13 08:18:00 [INFO]: 开始执行早间市场情绪更新任务
+2026-12-13 08:18:00 [INFO]: 早间市场情绪缓存更新开始
+2026-12-13 08:18:00 [INFO]: 从龙虎榜API获取到 1000 条市场情绪数据
+2026-12-13 08:18:00 [INFO]: 市场情绪缓存已更新，共 1005 条数据，新增 0 条
+2026-12-13 08:18:00 [INFO]: 早间市场情绪更新成功，共缓存 1005 条数据，最新日期: 20261211
+2026-12-13 08:18:00 [INFO]: 开始更新前一交易日(20261211)的K线缓存...
+2026-12-13 08:18:00 [INFO]: 前一交易日(20261211)的K线缓存更新完成
+2026-12-13 15:20:00 [INFO]: 开始更新交易日历缓存
+2026-12-13 15:20:00 [INFO]: 从接口获取到 780 个交易日
+2026-12-13 15:20:00 [INFO]: 交易日历缓存已更新，本地 895 + 新获取 780 => 合并后 895（净新增 0）
+2026-12-13 15:20:00 [INFO]: 交易日历更新成功，共缓存 895 个交易日
+2026-12-13 23:58:00 [INFO]: 开始执行每日热搜板块更新任务
+2026-12-13 23:58:00 [INFO]: 正在获取并缓存概念板块热度排行...
+2026-12-13 23:58:00 [INFO]: [concept-hot-rank] 数据已缓存: /codes/hotStockObserver/server/data/concept_cache/20261213_concept.json
+2026-12-13 23:58:00 [INFO]: 正在获取并缓存行业板块热度排行...
+2026-12-13 23:58:00 [INFO]: [concept-hot-rank] 数据已缓存: /codes/hotStockObserver/server/data/concept_cache/20261213_industry.json
+2026-12-13 23:58:00 [INFO]: 每日热搜板块更新任务完成
+2026-12-14 01:00:00 [INFO]: 开始执行自动推送到GitHub任务
+2026-12-14 01:00:00 [INFO]: pull 当前分支：feat/add_ngnix
+2026-12-14 01:00:00 [INFO]: Modified files: server/data/concept_cache/20261211_concept.json, server/data/market_mood.json, server/data/trading_calendar.json, server/logs/info.log, server/logs/pm2-out.log
