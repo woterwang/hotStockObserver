@@ -97,3 +97,4 @@ error: Your local changes to the following files would be overwritten by merge:
 Please commit your changes or stash them before you merge.
 Aborting
 
+2026-12-16 09:26:22 [ERROR]: 问财查询失败: Request failed with status code 502
