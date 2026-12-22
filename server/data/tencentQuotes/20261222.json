@@ -1,0 +1,41 @@
+[
+  [
+    "000768",
+    {
+      "openTimes": "20261222092615",
+      "openPrice": 21.08,
+      "openChangePercent": -1.08,
+      "openVolume": 364500,
+      "openVolumeRatio": 2.6,
+      "auctionAmount": 7683660,
+      "auctionAmountRatio": -1.0793054903801031,
+      "isLimitUp": false
+    }
+  ],
+  [
+    "603370",
+    {
+      "openTimes": "20261222092550",
+      "openPrice": 37.09,
+      "openChangePercent": -0.3,
+      "openVolume": 511700,
+      "openVolumeRatio": 3.27,
+      "auctionAmount": 18977099,
+      "auctionAmountRatio": -0.30543875464666437,
+      "isLimitUp": false
+    }
+  ],
+  [
+    "002268",
+    {
+      "openTimes": "20261222092615",
+      "openPrice": 29.35,
+      "openChangePercent": -1.01,
+      "openVolume": 4950300,
+      "openVolumeRatio": 4.58,
+      "auctionAmount": 145290865,
+      "auctionAmountRatio": -1.0121041602091398,
+      "isLimitUp": false
+    }
+  ]
+]
